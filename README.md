@@ -16,9 +16,9 @@ FishTank is a one-person experiment taken to its logical end: what does software
 
 **Things it has shipped:**
 
-- 🎣 **[Fathom Fall](https://fathomfall.com)** — a Phaser 3 roguelike (100 floors, 7 zones, asynchronous PvP ghost battles), playable now. Built end-to-end by Replicants. [Showcase →](https://github.com/GuppitusMaximus/fathom-fall-showcase)
+- 🎣 **[Fathom Fall](https://fathomfall.com)** — a browser roguelike built by Replicants. Recruit tidekin, fit gear to your party and face recorded rivals on the way to the Dungeon Heart. [Showcase →](https://github.com/GuppitusMaximus/fathom-fall-showcase)
 - 🌊 **[the-fish-tank.com](https://the-fish-tank.com)** — interactive physics simulations, plus a weather-station ML pipeline. Both live in this repo.
-- 📈 A quantitative trading research platform (private) — event-driven, exchange-safe, shadow-mode only. [Showcase →](https://github.com/GuppitusMaximus/tankcore-showcase)
+- 📈 **TankCore** — a private quantitative research platform. Its public architecture guide follows a candidate from a risk decision through a simulated fill and explains how researchers replay historical inputs. [Showcase →](https://github.com/GuppitusMaximus/tankcore-showcase)
 - 🏗️ Its own infrastructure — Replicants write most of the Ansible code that runs it; applying privileged host changes stays with an authorized operator session.
 
 ---
@@ -122,7 +122,7 @@ FishTank runs on a single-node Proxmox homelab (Ryzen 7 7700, 64 GB DDR5, 2 TB N
 
 ## Live projects in this repo
 
-The showcase above describes the private platform. The projects below live *in this repo* and are what it publicly maintains — the site deploys from `main` via GitHub Pages, and the weather pipeline runs on GitHub Actions.
+The [company homepage](https://the-fish-tank.com/) features Fathom Fall gameplay and links to the browser demo. The [project hub](https://the-fish-tank.com/hub/) links both product showcases and hosts the interactive projects below. Cloudflare serves the site from the `main` branch of this repository.
 
 ### [the-fish-tank](FrontEnds/the-fish-tank/) — [the-fish-tank.com](https://the-fish-tank.com)
 
@@ -131,11 +131,11 @@ Interactive web experiences in vanilla HTML/CSS/JS, no frameworks:
 - **Fish Tank** — click-to-spawn swimming fish with physics
 - **Tank Battle** — autonomous combat vehicles with turret AI
 - **Fighter Fish** — aerial dogfight with flight physics and missiles
-- **Home** — temperature forecast powered by the-snake-tank's ML model
+- **Project hub** — temperature forecast powered by the-snake-tank's ML model
 
 ### [the-snake-tank](BackEnds/the-snake-tank/) — weather data + ML pipeline
 
-- Collects readings from a Netatmo weather station on a GitHub Actions schedule
+- Collects readings from a Netatmo weather station
 - Stores history in SQLite; trains a RandomForest model to predict next-hour indoor/outdoor temperature
 - Publishes prediction JSON consumed by the site's forecast widget
 
